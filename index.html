@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Igor Maragno | Sistemi operativi per PMI: meno ore perse, più preventivi chiusi</title>
+<meta name="description" content="Installo nelle PMI sistemi operativi pronti in 30 giorni per gestire richieste email, chiamate perse, CRM e bozze di preventivo da vocale. Meno errori, più fatturato recuperato, senza cambiare gestionale.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://igormaragno.it/">
+<meta property="og:title" content="Igor Maragno | Sistemi operativi per PMI su richieste, chiamate e preventivi">
+<meta property="og:description" content="Colli di bottiglia risolti in 30 giorni senza stravolgere il modo di lavorare della tua azienda: gestione richieste e CRM, assistente telefonico operativo e preventivi da vocale.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://igormaragno.it/">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Igor Maragno | Sistemi operativi per PMI">
+<meta name="twitter:description" content="Ore risparmiate, errori evitati e fatturato recuperato in 30 giorni. Demo pratica dal vivo di 20 minuti o Check-up operativo.">
+<style>
+  :root{
+    --ink:#0f1f33;
+    --ink-2:#1b314d;
+    --text:#253447;
+    --muted:#56667a;
+    --bg:#ffffff;
+    --bg-soft:#f4f7fa;
+    --bg-tint:#eef5f5;
+    --line:#dce3ec;
+    --accent:#0f6e6b;
+    --accent-dark:#0a5250;
+    --accent-soft:#e2f2f1;
+    --badge-bg:#edf3f9;
+    --ok:#0f6e6b;
+    --no:#8f3a2e;
+    --no-bg:#fdf2f0;
+    --radius:14px;
+    --max:1140px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--text);
+    background:var(--bg);
+    line-height:1.6;
+    font-size:17px;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:var(--accent-dark)}
+  img,svg{max-width:100%}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+  h1,h2,h3,h4{color:var(--ink);line-height:1.2;margin:0 0 14px}
+  h1{font-size:clamp(2rem,4.2vw,3.15rem);letter-spacing:-.025em}
+  h2{font-size:clamp(1.6rem,3vw,2.25rem);letter-spacing:-.015em}
+  h3{font-size:1.22rem}
+  p{margin:0 0 14px}
+  .lead{font-size:1.12rem;color:var(--muted);max-width:720px}
+  .eyebrow{
+    display:inline-block;
+    font-size:.8rem;
+    font-weight:700;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--accent-dark);
+    margin-bottom:10px;
+  }
+
+  /* Header */
+  header{
+    position:sticky;
+    top:0;
+    z-index:20;
+    background:rgba(255,255,255,.96);
+    border-bottom:1px solid var(--line);
+    backdrop-filter:saturate(150%) blur(8px);
+  }
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    min-height:68px;
+    gap:16px;
+    padding:8px 0;
+  }
+  .brand{
+    font-weight:800;
+    color:var(--ink);
+    text-decoration:none;
+    font-size:1.12rem;
+    letter-spacing:-.01em;
+    white-space:nowrap;
+  }
+  .brand span{color:var(--accent)}
+  .nav ul{
+    display:flex;
+    gap:22px;
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+  .nav ul a{
+    color:var(--text);
+    text-decoration:none;
+    font-size:.94rem;
+    font-weight:500;
+  }
+  .nav ul a:hover{color:var(--accent-dark)}
+  .nav-cta{padding:10px 16px;font-size:.93rem;white-space:nowrap}
+  @media (max-width:920px){.nav ul{display:none}}
+
+  /* Buttons */
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:13px 22px;
+    border-radius:10px;
+    font-weight:700;
+    text-decoration:none;
+    border:2px solid transparent;
+    transition:background .15s,color .15s,border-color .15s,transform .1s;
+    text-align:center;
+    cursor:pointer;
+    font-size:1rem;
+    line-height:1.25;
+  }
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent-dark)}
+  .btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent-dark)}
+  .btn-ink{background:var(--ink);color:#fff}
+  .btn-ink:hover{background:var(--ink-2)}
+
+  /* Hero */
+  .hero{
+    background:linear-gradient(180deg,#f2f6fa 0%,#ffffff 100%);
+    padding:68px 0 60px;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.12fr .88fr;
+    gap:44px;
+    align-items:center;
+  }
+  @media (max-width:960px){.hero-grid{grid-template-columns:1fr;gap:32px}}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .hero-points{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px 22px;
+    list-style:none;
+    padding:0;
+    margin:22px 0 0;
+    font-size:.94rem;
+    color:var(--muted);
+  }
+  .hero-points li{display:flex;align-items:center;gap:7px}
+  .hero-points li::before{
+    content:"✓";
+    color:var(--accent);
+    font-weight:800;
+  }
+
+  .flow{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:24px;
+    box-shadow:0 14px 36px rgba(15,31,51,.07);
+  }
+  .flow-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .flow h3{margin-bottom:4px;font-size:1.15rem}
+  .flow small{color:var(--muted);font-size:.86rem}
+  .flow ol{list-style:none;margin:16px 0 0;padding:0}
+  .flow li{
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+    padding:11px 12px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    margin-bottom:10px;
+    background:var(--bg-soft);
+    font-size:.95rem;
+  }
+  .flow li:last-child{margin-bottom:0}
+  .flow li b{display:block;color:var(--ink);font-size:.96rem}
+  .flow li span.n{
+    flex:0 0 28px;
+    height:28px;
+    border-radius:50%;
+    background:var(--accent);
+    color:#fff;
+    font-weight:700;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:.88rem;
+    margin-top:2px;
+  }
+  .flow li.human{background:var(--accent-soft);border-color:#b2dad7}
+
+  /* Generic section */
+  section{padding:72px 0}
+  .soft{background:var(--bg-soft)}
+  .section-head{max-width:780px;margin-bottom:36px}
+  @media (max-width:640px){
+    section{padding:52px 0}
+    .hero{padding:44px 0 42px}
+  }
+
+  /* Target / Per chi */
+  .target-grid{
+    display:grid;
+    grid-template-columns:1.15fr .85fr;
+    gap:32px;
+    align-items:start;
+  }
+  @media (max-width:900px){.target-grid{grid-template-columns:1fr}}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .chip{
+    border:1px solid var(--line);
+    background:#fff;
+    border-radius:999px;
+    padding:9px 15px;
+    font-size:.95rem;
+    font-weight:600;
+    color:var(--ink);
+  }
+  .geo-box{
+    background:var(--bg-soft);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px;
+  }
+  .geo-box h3{font-size:1.06rem;margin-bottom:8px}
+  .geo-box p{margin:0;font-size:.95rem;color:var(--muted)}
+
+  /* 3 Moduli / Soluzioni */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media (max-width:960px){.cards{grid-template-columns:1fr}}
+  .card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:26px;
+    display:flex;
+    flex-direction:column;
+  }
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .card .num{font-weight:800;color:var(--accent);font-size:.82rem;letter-spacing:.08em}
+  .tag{
+    font-size:.75rem;
+    font-weight:700;
+    padding:4px 9px;
+    border-radius:999px;
+    background:var(--accent-soft);
+    color:var(--accent-dark);
+  }
+  .card ul{padding-left:18px;margin:8px 0 18px}
+  .card li{margin-bottom:7px;font-size:.96rem}
+  .kpi{
+    margin-top:auto;
+    border-top:1px dashed var(--line);
+    padding-top:12px;
+    font-size:.92rem;
+    color:var(--muted);
+  }
+  .kpi b{color:var(--ink)}
+
+  /* Confini chiari / Integrazione */
+  .scope-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media (max-width:860px){.scope-grid{grid-template-columns:1fr}}
+  .scope-box{
+    border-radius:var(--radius);
+    padding:26px;
+    border:1px solid var(--line);
+    background:#fff;
+  }
+  .scope-box.yes{border-top:4px solid var(--ok)}
+  .scope-box.no{border-top:4px solid var(--no);background:var(--no-bg);border-color:#efd4cf}
+  .scope-box h3{margin-bottom:12px}
+  .scope-list{list-style:none;padding:0;margin:0}
+  .scope-list li{padding:7px 0 7px 26px;position:relative;font-size:.96rem}
+  .scope-box.yes .scope-list li::before{
+    content:"✓";position:absolute;left:0;top:7px;color:var(--ok);font-weight:800;
+  }
+  .scope-box.no .scope-list li::before{
+    content:"✕";position:absolute;left:0;top:7px;color:var(--no);font-weight:800;
+  }
+
+  /* Pacchetti / Prezzi */
+  .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+  @media (max-width:960px){.pricing{grid-template-columns:1fr}}
+  .plan{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:28px 24px;
+    display:flex;
+    flex-direction:column;
+  }
+  .plan.featured{
+    border:2px solid var(--accent);
+    box-shadow:0 16px 38px rgba(15,110,107,.11);
+    position:relative;
+  }
+  .plan-badge{
+    display:inline-block;
+    font-size:.76rem;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:.07em;
+    color:#fff;
+    background:var(--accent);
+    padding:4px 10px;
+    border-radius:999px;
+    margin-bottom:12px;
+    align-self:flex-start;
+  }
+  .plan-label{
+    font-size:.8rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.07em;
+    color:var(--muted);
+    margin-bottom:8px;
+  }
+  .price{
+    font-size:1.75rem;
+    font-weight:800;
+    color:var(--ink);
+    line-height:1.15;
+    margin:6px 0 4px;
+  }
+  .price-sub{font-size:.93rem;color:var(--muted);margin-bottom:16px}
+  .plan ul{padding-left:18px;margin:0 0 22px;font-size:.95rem}
+  .plan li{margin-bottom:8px}
+  .plan .btn{margin-top:auto;width:100%}
+
+  .roi-box{
+    margin-top:26px;
+    background:#fff;
+    border:1px solid var(--line);
+    border-left:4px solid var(--accent);
+    border-radius:12px;
+    padding:20px 22px;
+    font-size:.96rem;
+  }
+  .roi-box strong{color:var(--ink)}
+
+  /* Porte d'ingresso */
+  .entry-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media (max-width:860px){.entry-grid{grid-template-columns:1fr}}
+  .entry-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:28px;
+    display:flex;
+    flex-direction:column;
+  }
+  .entry-card.primary{border-color:#b2dad7;background:var(--bg-tint)}
+  .entry-card ul{padding-left:18px;margin:8px 0 20px;font-size:.96rem}
+  .entry-card li{margin-bottom:7px}
+  .entry-card .btn{margin-top:auto;align-self:flex-start}
+
+  /* Laboratorio */
+  .lab{background:var(--ink);color:#d7e0ea;border-radius:18px;padding:40px}
+  .lab h2,.lab h3{color:#fff}
+  .lab .eyebrow{color:#7fd1cd}
+  .lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+  @media (max-width:900px){.lab-grid{grid-template-columns:1fr}.lab{padding:28px 20px}}
+  .table-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:.94rem}
+  th,td{text-align:left;padding:11px 10px;border-bottom:1px solid rgba(255,255,255,.14);vertical-align:top}
+  th{color:#fff;font-weight:600}
+  td.pending{color:#f3cb7d;font-style:italic}
+  .lab-note{font-size:.88rem;color:#b2bfd0;margin-top:14px}
+
+  /* Principi */
+  .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media (max-width:900px){.principles{grid-template-columns:1fr}}
+  .principles div{
+    padding:22px;
+    border-left:4px solid var(--accent);
+    background:var(--bg-soft);
+    border-radius:0 12px 12px 0;
+  }
+  .principles p{margin:0;font-size:.96rem}
+
+  /* FAQ */
+  details{
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:15px 18px;
+    margin-bottom:10px;
+    background:#fff;
+  }
+  summary{cursor:pointer;font-weight:700;color:var(--ink)}
+  details p{margin:10px 0 0;color:var(--muted);font-size:.96rem}
+
+  /* Contatto */
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+  @media (max-width:900px){.contact{grid-template-columns:1fr}}
+  .contact-meta{
+    margin-top:20px;
+    padding:18px 20px;
+    background:var(--bg-soft);
+    border:1px solid var(--line);
+    border-radius:12px;
+    font-size:.96rem;
+  }
+  .contact-meta p{margin:0 0 8px}
+  .contact-meta p:last-child{margin:0}
+  form{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:26px;
+    box-shadow:0 10px 28px rgba(15,31,51,.05);
+  }
+  label{display:block;font-weight:600;color:var(--ink);margin:12px 0 6px;font-size:.94rem}
+  label:first-of-type{margin-top:0}
+  input,select,textarea{
+    width:100%;
+    padding:11px 12px;
+    border:1px solid #c6d0db;
+    border-radius:8px;
+    font:inherit;
+    background:#fff;
+    color:var(--text);
+  }
+  textarea{min-height:105px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:3px solid var(--accent-soft);border-color:var(--accent)}
+  .form-note{font-size:.86rem;color:var(--muted);margin-top:12px;margin-bottom:0}
+  .hp{position:absolute;left:-9999px}
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:30px 0;
+    color:var(--muted);
+    font-size:.92rem;
+    background:#fff;
+  }
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">Igor Maragno<span>.</span></a>
+    <nav aria-label="Navigazione principale">
+      <ul>
+        <li><a href="#soluzioni">Cosa risolvo</a></li>
+        <li><a href="#integrazione">Come si integra</a></li>
+        <li><a href="#pacchetti">Pacchetti</a></li>
+        <li><a href="#iniziare">Come iniziare</a></li>
+        <li><a href="#faq">Domande</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary nav-cta" href="#contatto">Prenota la demo</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Padova e Veneto · Operativo in tutta Italia</span>
+        <h1>Meno ore perse in ufficio, zero chiamate e preventivi lasciati indietro.</h1>
+        <p class="lead">Installo nelle PMI sistemi operativi pronti in <strong>30 giorni</strong> per gestire richieste email, chiamate perse, CRM e bozze di preventivo da un semplice vocale. <strong>Senza stravolgere il modo di lavorare della tua azienda</strong> e con la decisione finale sempre in mano alle tue persone.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#contatto" data-entry="Demo pratica dal vivo (20 minuti)">Prenota una demo pratica di 20 minuti</a>
+          <a class="btn btn-ghost" href="#iniziare">Oppure richiedi il Check-up operativo</a>
+        </div>
+        <ul class="hero-points">
+          <li>Operativo in 30 giorni</li>
+          <li>Nessun cambio di gestionale</li>
+          <li>Controllo umano su ogni invio</li>
+        </ul>
+      </div>
+
+      <div class="flow" aria-label="Esempio di flusso operativo">
+        <div class="flow-head">
+          <h3>Cosa succede a ogni richiesta o sopralluogo</h3>
+          <small>Esempio indicativo di flusso</small>
+        </div>
+        <ol>
+          <li><span class="n">1</span><div><b>Arriva un contatto o un vocale</b>Email, modulo del sito, telefonata a ufficio occupato o vocale registrato dal tecnico dopo il sopralluogo</div></li>
+          <li><span class="n">2</span><div><b>Scheda pulita nel CRM</b>Cliente, urgenza, note e storico vengono registrati subito in ordine, senza ricopiature manuali</div></li>
+          <li><span class="n">3</span><div><b>Bozza pronta in 30 secondi</b>Risposta su misura, richiamata fissata o bozza formattata del preventivo/verbale sui tuoi listini</div></li>
+          <li class="human"><span class="n">4</span><div><b>Controllo e approvazione interna</b>Una persona del tuo team rivede, corregge se serve e invia con un clic</div></li>
+          <li><span class="n">5</span><div><b>Follow-up puntuali</b>Promemoria automatici sui preventivi fermi per recuperare fatturato già acquisito</div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- PER CHI -->
+  <section aria-labelledby="perchi-t">
+    <div class="wrap target-grid">
+      <div>
+        <span class="eyebrow">Per chi lavoro</span>
+        <h2 id="perchi-t">PMI che vivono di richieste, telefonate e preventivi</h2>
+        <p class="lead">Aziende in cui rispondere tardi, perdere una chiamata durante un lavoro o rimandare un preventivo alla sera significa lasciare clienti alla concorrenza.</p>
+        <div class="chips">
+          <span class="chip">Imprese di ristrutturazione, serramenti e impiantistica</span>
+          <span class="chip">Agenzie immobiliari</span>
+          <span class="chip">Studi tecnici e assicurativi</span>
+          <span class="chip">Cliniche e studi privati</span>
+          <span class="chip">Piccoli hotel strutturati</span>
+        </div>
+      </div>
+      <div class="geo-box">
+        <h3>Chi sono · Radici a Padova, operatività in tutta Italia</h3>
+        <p style="margin-bottom:10px">Dal 2022 formo persone e professionisti su informatica e sistemi AI per enti accreditati: oggi porto quella stessa chiarezza direttamente nei processi operativi delle PMI, con strumenti installati e pronti all'uso.</p>
+        <p>Lavoro direttamente con titolari e responsabili operativi: in presenza nel padovano e in Veneto, oppure da remoto in tutta Italia. Niente presentazioni teoriche: si guarda un caso reale della tua azienda e si misura il ritorno in ore risparmiate e preventivi recuperati.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUZIONI / CUORE DELL'OFFERTA -->
+  <section id="soluzioni" class="soft" aria-labelledby="soluzioni-t">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Il sistema operativo integrato</span>
+        <h2 id="soluzioni-t">Tre colli di bottiglia risolti in 30 giorni con un unico sistema</h2>
+        <p class="lead">Non vendo tecnologia da imparare: installo un flusso concreto che taglia il lavoro ripetitivo, evita errori di trascrizione e impedisce ai contatti caldi di raffreddarsi.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <div class="card-top">
+            <span class="num">MODULO 01</span>
+            <span class="tag">Email + CRM</span>
+          </div>
+          <h3>Gestione richieste, email e CRM</h3>
+          <p>Ogni richiesta da email o modulo del sito viene letta, classificata per priorità e salvata in un CRM ordinato con la bozza di risposta già pronta.</p>
+          <ul>
+            <li>Raccolta automatica da casella email e moduli del sito</li>
+            <li>Classificazione per tipo di lavoro, urgenza e scadenza</li>
+            <li>Storico cliente sempre aggiornato senza copia-incolla</li>
+            <li>Bozza di risposta pronta da approvare con un clic</li>
+          </ul>
+          <p class="kpi"><b>Risultato misurato:</b> tempi di prima risposta tagliati e zero richieste dimenticate in casella.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="num">MODULO 02</span>
+            <span class="tag">Nuovo · Centrale</span>
+          </div>
+          <h3>Assistente telefonico operativo</h3>
+          <p>Quando l'ufficio è occupato, sei in cantiere o è fuori orario, risponde al posto della segreteria muta e non lascia scappare il cliente.</p>
+          <ul>
+            <li>Risponde alle chiamate in arrivo senza attese infinite</li>
+            <li>Raccoglie i dati essenziali e qualifica la richiesta</li>
+            <li>Registra subito scheda e riepilogo nel CRM</li>
+            <li>Fissa la richiamata o l'appuntamento in agenda</li>
+          </ul>
+          <p class="kpi"><b>Risultato misurato:</b> chiamate perse trasformate in contatti qualificati e preventivi recuperati.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="num">MODULO 03</span>
+            <span class="tag">Sopralluoghi &amp; Tecnici</span>
+          </div>
+          <h3>Vocale → Bozza preventivo o verbale</h3>
+          <p>Ideale per impiantisti, edili, serramentisti e studi tecnici: basta la burocrazia serale per trascrivere appunti e rimettere in bella i documenti.</p>
+          <ul>
+            <li>Il tecnico o il titolare registra un vocale di ritorno dal sopralluogo</li>
+            <li>In 30 secondi ottiene la bozza formattata del preventivo o verbale</li>
+            <li>Struttura coerente con i tuoi modelli e i tuoi listini</li>
+            <li>Pronta da rivedere, rifinire e inviare al cliente</li>
+          </ul>
+          <p class="kpi"><b>Risultato misurato:</b> preventivi inviati il giorno stesso e ore serali recuperate ogni settimana.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- COME SI INTEGRA / COSA NON PROMETTO -->
+  <section id="integrazione" aria-labelledby="int-t">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Chiarezza prima di iniziare</span>
+        <h2 id="int-t">Si innesta sugli strumenti che usi già, senza bloccare l'azienda</h2>
+        <p class="lead">Un sistema funziona davvero solo quando è snello, affidabile e mantenibile nel tempo. Per questo metto in chiaro fin da subito cosa integra il progetto e cosa invece non prometto.</p>
+      </div>
+
+      <div class="scope-grid">
+        <div class="scope-box yes">
+          <h3>Dove lavora il sistema</h3>
+          <ul class="scope-list">
+            <li><strong>Email aziendali e moduli del sito</strong> già attivi oggi.</li>
+            <li><strong>CRM moderni e snelli</strong> (come HubSpot o soluzioni equivalenti) per avere tutto lo storico in un solo posto.</li>
+            <li><strong>Fogli di calcolo operativi</strong>, calendari e modelli di preventivo/verbale già in uso in ufficio.</li>
+            <li><strong>Flussi leggeri e reversibili</strong> che affiancano il lavoro quotidiano senza fermare l'operatività.</li>
+          </ul>
+        </div>
+        <div class="scope-box no">
+          <h3>Cosa non prometto (per tutelare il tuo budget)</h3>
+          <ul class="scope-list">
+            <li><strong>Nessuna integrazione automatica su gestionali ERP chiusi di 15 anni fa:</strong> forzare vecchi software senza aperture crea costi imprevisti, blocchi e manutenzione infinita.</li>
+            <li><strong>Nessuna ricerca automatica su archivi disordinati:</strong> se i vecchi PDF sono sparsi e non aggiornati, il sistema rischierebbe risposte imprecise.</li>
+            <li><strong>Nessun invio automatico senza controllo:</strong> email e preventivi verso i clienti passano sempre dalla verifica della tua azienda.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACCHETTI E PREZZI -->
+  <section id="pacchetti" class="soft" aria-labelledby="pack-t">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Trasparenza commerciale</span>
+        <h2 id="pack-t">Tre livelli chiari, costruiti attorno a un pacchetto replicabile</h2>
+        <p class="lead">Costi definiti prima di partire, installazione in 30 giorni e canone mensile che include monitoraggio, assistenza tecnica e miglioramenti continui. Importi al netto di IVA.</p>
+      </div>
+
+      <div class="pricing">
+        <article class="plan">
+          <span class="plan-label">Livello 1 · Essenziale</span>
+          <h3>Richieste &amp; CRM</h3>
+          <div class="price">1.200 € setup</div>
+          <div class="price-sub">+ 350 € / mese · attivazione in 2–3 settimane</div>
+          <p>Per mettere ordine subito nel flusso commerciale partendo da un solo canale critico.</p>
+          <ul>
+            <li>Gestione richieste da email e moduli del sito</li>
+            <li>Scheda automatica nel CRM con priorità e storico</li>
+            <li>Bozze di risposta pronte da approvare con un clic</li>
+            <li>Promemoria sui preventivi rimasti senza risposta</li>
+          </ul>
+          <a class="btn btn-ghost" href="#contatto" data-entry="Demo pratica dal vivo (20 minuti)" data-plan="Livello 1 - Richieste e CRM">Valuta nella demo</a>
+        </article>
+
+        <article class="plan featured">
+          <span class="plan-badge">Più scelto · Sistema completo</span>
+          <h3>Pacchetto Integrato PMI</h3>
+          <div class="price">2.000 € setup</div>
+          <div class="price-sub">+ 600 € / mese · operativo entro 30 giorni</div>
+          <p>La soluzione completa per non perdere richieste, telefonate e preventivi tra ufficio e cantiere.</p>
+          <ul>
+            <li><strong>Gestione richieste, email e CRM</strong> con bozze pronte</li>
+            <li><strong>Assistente telefonico operativo</strong> per chiamate perse o fuori orario</li>
+            <li><strong>Flusso Vocale → Bozza preventivo / verbale</strong> in 30 secondi</li>
+            <li>Follow-up strutturati, monitoraggio continuo e ottimizzazioni mensili</li>
+          </ul>
+          <a class="btn btn-primary" href="#contatto" data-entry="Demo pratica dal vivo (20 minuti)" data-plan="Livello 2 - Pacchetto Integrato PMI (2.000 + 600/mese)">Prenota la demo dal vivo</a>
+        </article>
+
+        <article class="plan">
+          <span class="plan-label">Livello 3 · Aziende strutturate</span>
+          <h3>Multi-sede &amp; Flussi Dedicati</h3>
+          <div class="price">Su misura</div>
+          <div class="price-sub">Definito dopo Check-up operativo</div>
+          <p>Per PMI con più reparti, più sedi o volumi elevati di richieste e documentazione tecnica.</p>
+          <ul>
+            <li>Tutto ciò che è incluso nel Pacchetto Integrato</li>
+            <li>Più linee telefoniche, reparti o team commerciali collegati</li>
+            <li>Reportistica operativa periodica su fogli di calcolo o CRM</li>
+            <li>Affiancamento diretto al team interno sull'adozione</li>
+          </ul>
+          <a class="btn btn-ghost" href="#contatto" data-entry="Check-up operativo in azienda" data-plan="Livello 3 - Su misura / Multi-sede">Richiedi Check-up operativo</a>
+        </article>
+      </div>
+
+      <div class="roi-box">
+        <strong>Esempio indicativo di ritorno sull'investimento (non dato garantito):</strong> se la tua azienda riceve 50–70 richieste al mese e, rispondendo subito a email e chiamate perse, recupera anche solo <strong>2 preventivi al mese</strong> che prima sfumavano — oltre a risparmiare <strong>6–8 ore a settimana</strong> di data entry e trascrizione preventivi — il canone mensile da 600 € si ripaga ampiamente già nel primo mese di utilizzo.
+      </div>
+    </div>
+  </section>
+
+  <!-- COME INIZIARE / DUE PORTE D'INGRESSO -->
+  <section id="iniziare" aria-labelledby="iniz-t">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Come iniziare</span>
+        <h2 id="iniz-t">Due porte d'ingresso: scegli quella adatta alla tua azienda</h2>
+        <p class="lead">Nessun contratto al buio. Prima vedi funzionare il sistema dal vivo oppure analizziamo insieme i numeri reali dei tuoi processi.</p>
+      </div>
+
+      <div class="entry-grid">
+        <article class="entry-card primary">
+          <span class="eyebrow">Porta d'ingresso principale · Gratuita</span>
+          <h3>Demo pratica dal vivo di 20 minuti</h3>
+          <p>Ti mostro dal vivo — senza slide — come una richiesta email, una chiamata persa o un vocale dal sopralluogo diventano in pochi secondi una scheda CRM e una bozza di risposta o preventivo pronta da approvare.</p>
+          <ul>
+            <li>Calata sul tuo settore e su un tuo caso reale</li>
+            <li>Capire in 20 minuti se il sistema porta ore risparmiate e preventivi recuperati</li>
+            <li>Zero impegno: se non ha senso per i tuoi volumi, te lo dico subito</li>
+          </ul>
+          <a class="btn btn-primary" href="#contatto" data-entry="Demo pratica dal vivo (20 minuti)">Prenota la demo di 20 minuti</a>
+        </article>
+
+        <article class="entry-card">
+          <span class="eyebrow">Per aziende più strutturate · Importo scalabile</span>
+          <h3>Check-up operativo su 3–4 processi reali</h3>
+          <p>Un audit mirato in azienda (o da remoto) dedicato ad amministrazione, commerciale e gestione richieste/sopralluoghi, per fotografare con precisione dove si perdono ore e fatturato prima di decidere cosa installare.</p>
+          <ul>
+            <li>Analisi pratica di 3–4 processi operativi reali</li>
+            <li>Report concreto con i colli di bottiglia prioritari, stima delle ore recuperabili e costi certi</li>
+            <li><strong>Importo interamente scalabile</strong> dal setup del primo progetto se decidi di partire</li>
+          </ul>
+          <a class="btn btn-ink" href="#contatto" data-entry="Check-up operativo in azienda">Richiedi il Check-up operativo</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SISTEMA DAL VIVO -->
+  <section id="dal-vivo" class="soft" aria-labelledby="vivo-t">
+    <div class="wrap">
+      <div class="lab">
+        <span class="eyebrow">Sistema operativo dal vivo</span>
+        <h2 id="vivo-t">Quello che vedi nella demo è lo stesso flusso che uso ogni giorno</h2>
+        <p style="margin:0;max-width:820px">La demo di 20 minuti non è una simulazione su slide: è lo stesso flusso di gestione richieste, CRM e bozze di preventivo che uso quotidianamente su <strong>igormaragno.it</strong>. Vedi cosa succede davvero a una richiesta, dall'arrivo alla risposta approvata.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRINCIPI -->
+  <section aria-labelledby="princ-t">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Metodo di lavoro</span>
+        <h2 id="princ-t">Tre regole fisse su ogni installazione</h2>
+      </div>
+      <div class="principles">
+        <div>
+          <h3>La persona decide sempre</h3>
+          <p>Il sistema raccoglie, ordina e prepara le bozze; una persona della tua azienda rivede e approva prima dell'invio al cliente.</p>
+        </div>
+        <div>
+          <h3>Pronto in 30 giorni, zero blocchi</h3>
+          <p>Si parte da email, telefono, CRM snelli e fogli di calcolo. Niente cantieri informatici infiniti né cambi forzati di gestionale.</p>
+        </div>
+        <div>
+          <h3>Risultati misurati, non teoria</h3>
+          <p>Definiamo prima di partire quali colli di bottiglia eliminare: ore risparmiate, chiamate recuperate e tempo di invio preventivi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="soft" aria-labelledby="faq-t">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Domande frequenti</span>
+        <h2 id="faq-t">Risposte chiare prima della demo</h2>
+      </div>
+      <details>
+        <summary>Devo cambiare il gestionale che uso da anni?</summary>
+        <p>No. Il sistema lavora su email, telefono, CRM moderni (come HubSpot) e fogli di calcolo, senza toccare né bloccare il tuo gestionale contabile o ERP storico. Non prometto integrazioni rischiose su vecchi gestionali chiusi.</p>
+      </details>
+      <details>
+        <summary>L'assistente telefonico sostituisce il personale o manda messaggi da solo?</summary>
+        <p>No: affianca l'ufficio quando le linee sono occupate, sei in cantiere o fuori orario. Raccoglie i dati essenziali, qualifica la richiesta, registra la scheda nel CRM e fissa la richiamata. Ogni preventivo o email importante resta sotto controllo umano.</p>
+      </details>
+      <details>
+        <summary>Come funziona in pratica il vocale che diventa preventivo?</summary>
+        <p>Finito il sopralluogo, registri un breve messaggio vocale con misure, lavorazioni e note del cliente. In circa 30 secondi il sistema prepara la bozza formattata del preventivo o del verbale sul tuo modello aziendale, pronta da controllare e inviare.</p>
+      </details>
+      <details>
+        <summary>Quanto tempo serve per andare operativi?</summary>
+        <p>L'obiettivo standard del Pacchetto Integrato è andare in produzione entro 30 giorni, partendo dal collo di bottiglia più urgente fin dalle prime due settimane.</p>
+      </details>
+      <details>
+        <summary>Come vengono gestiti i dati dei clienti (GDPR)?</summary>
+        <p>Prima dell'avvio definiamo esattamente quali dati servono al flusso, dove risiedono e chi del tuo team può accedervi, nel rispetto del GDPR e limitando la raccolta al minimo indispensabile.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- CONTATTO -->
+  <section id="contatto" aria-labelledby="cont-t">
+    <div class="wrap contact">
+      <div>
+        <span class="eyebrow">Contatto diretto</span>
+        <h2 id="cont-t">Prenota la demo dal vivo di 20 minuti o richiedi il Check-up</h2>
+        <p class="lead">Scrivimi qual è il collo di bottiglia che oggi ti fa perdere più ore o preventivi. Ti rispondo personalmente per fissare la demo pratica sul tuo caso reale.</p>
+        <div class="contact-meta">
+          <p><strong>Igor Maragno</strong> · Padova (Veneto) · Operativo in tutta Italia</p>
+          <p>Email dedicata: <a href="mailto:info@igormaragno.it?subject=Richiesta%20demo%20pratica%2020%20minuti">info@igormaragno.it</a></p>
+          <p>LinkedIn: <a href="https://www.linkedin.com/in/igormaragno/" rel="noopener noreferrer">linkedin.com/in/igormaragno</a></p>
+        </div>
+      </div>
+
+      <form id="form-contatto" novalidate>
+        <label for="nome">Nome e cognome</label>
+        <input id="nome" name="nome" autocomplete="name" required>
+
+        <label for="azienda">Azienda e settore</label>
+        <input id="azienda" name="azienda" autocomplete="organization" placeholder="Es. Impianti Rossi Srl – impiantistica" required>
+
+        <label for="email">Email aziendale</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+
+        <label for="ingresso">Come preferisci iniziare?</label>
+        <select id="ingresso" name="ingresso">
+          <option value="Demo pratica dal vivo (20 minuti)">Demo pratica dal vivo (20 minuti)</option>
+          <option value="Check-up operativo in azienda">Check-up operativo su 3–4 processi (scalabile)</option>
+        </select>
+
+        <label for="processo">Collo di bottiglia prioritario</label>
+        <select id="processo" name="processo">
+          <option>Gestione richieste email / sito e CRM</option>
+          <option>Chiamate perse o fuori orario (assistente telefonico)</option>
+          <option>Preventivi e verbali da vocale post-sopralluogo</option>
+          <option>Pacchetto completo (Email + CRM + Telefono + Preventivi)</option>
+          <option>Altro processo operativo</option>
+        </select>
+
+        <label for="messaggio">Due righe su come lavorate oggi (facoltativo)</label>
+        <textarea id="messaggio" name="messaggio" placeholder="Es. Riceviamo circa 50 richieste al mese e fatichiamo a rispondere subito a telefono ed email..."></textarea>
+
+        <div class="hp" aria-hidden="true">
+          <label for="sito_web">Lascia vuoto</label>
+          <input id="sito_web" name="sito_web" tabindex="-1" autocomplete="off">
+        </div>
+
+        <p style="margin-top:18px;margin-bottom:0">
+          <button class="btn btn-primary" type="submit" style="width:100%">Invia richiesta a info@igormaragno.it</button>
+        </p>
+        <p class="form-note">Il pulsante apre il tuo programma di posta con il messaggio già pronto per <strong>info@igormaragno.it</strong>: puoi controllarlo prima dell'invio. I dati servono esclusivamente per ricontattarti.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="anno"></span> Igor Maragno · Padova (Veneto) · Sistemi operativi per PMI</span>
+    <span><a href="mailto:info@igormaragno.it">info@igormaragno.it</a></span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('anno').textContent = new Date().getFullYear();
+
+  // Pre-seleziona la porta d'ingresso cliccata dalle CTA della pagina
+  document.querySelectorAll('[data-entry]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      var entry = el.getAttribute('data-entry');
+      var sel = document.getElementById('ingresso');
+      if (entry && sel) {
+        for (var i = 0; i < sel.options.length; i++) {
+          if (sel.options[i].value === entry) {
+            sel.selectedIndex = i;
+            break;
+          }
+        }
+      }
+      var plan = el.getAttribute('data-plan');
+      var msg = document.getElementById('messaggio');
+      if (plan && msg && !msg.value.trim()) {
+        msg.value = 'Interesse: ' + plan + '\n';
+      }
+    });
+  });
+
+  // Invio tramite client email su info@igormaragno.it (nessun backend esterno)
+  document.getElementById('form-contatto').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target;
+    if (f.sito_web.value) return;
+    if (!f.nome.value.trim() || !f.azienda.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value)) {
+      alert('Compila nome, azienda ed email valida.');
+      return;
+    }
+    var oggetto = f.ingresso.value + ' - ' + f.azienda.value.trim();
+    var corpo =
+      'Nome: ' + f.nome.value.trim() + '\n' +
+      'Azienda e settore: ' + f.azienda.value.trim() + '\n' +
+      'Email: ' + f.email.value.trim() + '\n' +
+      'Modalità scelta: ' + f.ingresso.value + '\n' +
+      'Priorità: ' + f.processo.value + '\n\n' +
+      (f.messaggio.value.trim() ? 'Note:\n' + f.messaggio.value.trim() : '');
+    window.location.href = 'mailto:info@igormaragno.it?subject=' +
+      encodeURIComponent(oggetto) + '&body=' + encodeURIComponent(corpo);
+  });
+</script>
+</body>
+</html>
