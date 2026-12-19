@@ -7,6 +7,8 @@
 <meta name="description" content="Installo nelle PMI sistemi operativi pronti in 30 giorni per gestire richieste email, chiamate perse, CRM e bozze di preventivo da vocale. Meno errori, più fatturato recuperato, senza cambiare gestionale.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://igormaragno.it/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:site_name" content="Igor Maragno">
 <meta property="og:title" content="Igor Maragno | Sistemi operativi per PMI su richieste, chiamate e preventivi">
 <meta property="og:description" content="Colli di bottiglia risolti in 30 giorni senza stravolgere il modo di lavorare della tua azienda: gestione richieste e CRM, assistente telefonico operativo e preventivi da vocale.">
 <meta property="og:type" content="website">
@@ -447,6 +449,10 @@
     background:#fff;
   }
   footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+  .form-status{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:.93rem;display:none}
+  .form-status.ok{display:block;background:var(--accent-soft);border:1px solid var(--accent);color:var(--accent-dark)}
+  .form-status.err{display:block;background:var(--no-bg);border:1px solid var(--no);color:var(--no)}
+  .btn:disabled{opacity:.65;cursor:wait}
 </style>
 </head>
 <body>
@@ -624,7 +630,7 @@
       <div class="section-head">
         <span class="eyebrow">Trasparenza commerciale</span>
         <h2 id="pack-t">Tre livelli chiari, costruiti attorno a un pacchetto replicabile</h2>
-        <p class="lead">Costi definiti prima di partire, installazione in 30 giorni e canone mensile che include monitoraggio, assistenza tecnica e miglioramenti continui. Importi al netto di IVA.</p>
+        <p class="lead">Costi definiti prima di partire, installazione in 30 giorni e canone mensile che include monitoraggio, assistenza tecnica e miglioramenti continui.</p>
       </div>
 
       <div class="pricing">
@@ -830,9 +836,10 @@
         </div>
 
         <p style="margin-top:18px;margin-bottom:0">
-          <button class="btn btn-primary" type="submit" style="width:100%">Invia richiesta a info@igormaragno.it</button>
+          <button id="btn-invia" class="btn btn-primary" type="submit" style="width:100%">Invia richiesta a info@igormaragno.it</button>
         </p>
-        <p class="form-note">Il pulsante apre il tuo programma di posta con il messaggio già pronto per <strong>info@igormaragno.it</strong>: puoi controllarlo prima dell'invio. I dati servono esclusivamente per ricontattarti.</p>
+        <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+        <p class="form-note">La richiesta viene inviata direttamente a <strong>info@igormaragno.it</strong> senza aprire programmi esterni. I dati sono usati solo per ricontattarti secondo la <a href="/privacy.html">Privacy Policy</a>.</p>
       </form>
     </div>
   </section>
@@ -841,8 +848,8 @@
 
 <footer>
   <div class="wrap">
-    <span>© <span id="anno"></span> Igor Maragno · Padova (Veneto) · Sistemi operativi per PMI</span>
-    <span><a href="mailto:info@igormaragno.it">info@igormaragno.it</a></span>
+    <span>© <span id="anno"></span> Igor Maragno — P.IVA 05230220286 · Padova (Veneto) · Sistemi operativi per PMI</span>
+    <span><a href="/privacy.html">Privacy Policy</a> · <a href="mailto:info@igormaragno.it">info@igormaragno.it</a></span>
   </div>
 </footer>
 
@@ -870,25 +877,80 @@
     });
   });
 
-  // Invio tramite client email su info@igormaragno.it (nessun backend esterno)
+  // Invio diretto AJAX via FormSubmit.co su info@igormaragno.it (0 €, zero backend) con fallback mailto
   document.getElementById('form-contatto').addEventListener('submit', function (e) {
     e.preventDefault();
     var f = e.target;
+    var statusEl = document.getElementById('form-status');
+    var btn = document.getElementById('btn-invia');
     if (f.sito_web.value) return;
-    if (!f.nome.value.trim() || !f.azienda.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value)) {
-      alert('Compila nome, azienda ed email valida.');
+
+    var nome = f.nome.value.trim();
+    var azienda = f.azienda.value.trim();
+    var emailVal = f.email.value.trim();
+    if (!nome || !azienda || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+      statusEl.className = 'form-status err';
+      statusEl.textContent = 'Compila nome, azienda ed email aziendale valida prima di inviare.';
       return;
     }
-    var oggetto = f.ingresso.value + ' - ' + f.azienda.value.trim();
+
+    var oggetto = f.ingresso.value + ' - ' + azienda;
     var corpo =
-      'Nome: ' + f.nome.value.trim() + '\n' +
-      'Azienda e settore: ' + f.azienda.value.trim() + '\n' +
-      'Email: ' + f.email.value.trim() + '\n' +
+      'Nome: ' + nome + '\n' +
+      'Azienda e settore: ' + azienda + '\n' +
+      'Email: ' + emailVal + '\n' +
       'Modalità scelta: ' + f.ingresso.value + '\n' +
       'Priorità: ' + f.processo.value + '\n\n' +
       (f.messaggio.value.trim() ? 'Note:\n' + f.messaggio.value.trim() : '');
-    window.location.href = 'mailto:info@igormaragno.it?subject=' +
+    var mailtoUrl = 'mailto:info@igormaragno.it?subject=' +
       encodeURIComponent(oggetto) + '&body=' + encodeURIComponent(corpo);
+
+    btn.disabled = true;
+    btn.textContent = 'Invio in corso...';
+    statusEl.className = 'form-status';
+    statusEl.textContent = '';
+
+    fetch('https://formsubmit.co/ajax/info@igormaragno.it', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        Nome: nome,
+        Azienda: azienda,
+        Email: emailVal,
+        Modalita: f.ingresso.value,
+        Priorita: f.processo.value,
+        Messaggio: f.messaggio.value.trim() || '(nessuna nota aggiuntiva)',
+        _subject: oggetto,
+        _replyto: emailVal,
+        _template: 'table',
+        _captcha: 'false',
+        _honey: f.sito_web.value
+      })
+    })
+    .then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    })
+    .then(function (data) {
+      if (data && (data.success === 'true' || data.success === true)) {
+        statusEl.className = 'form-status ok';
+        statusEl.textContent = 'Richiesta inviata correttamente a info@igormaragno.it. Ti rispondo personalmente entro 1 giorno lavorativo.';
+        f.reset();
+      } else {
+        throw new Error((data && data.message) || 'Invio non confermato');
+      }
+    })
+    .catch(function () {
+      statusEl.className = 'form-status err';
+      statusEl.innerHTML = 'Invio diretto momentaneamente non disponibile. <a href="' + mailtoUrl + '">Clicca qui per inviare subito dal tuo client email</a> oppure scrivi a <strong>info@igormaragno.it</strong>.';
+    })
+    .finally(function () {
+      btn.disabled = false;
+      btn.textContent = 'Invia richiesta a info@igormaragno.it';
+    });
   });
 </script>
 </body>
