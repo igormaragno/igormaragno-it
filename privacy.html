@@ -3,6 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    analytics_storage: 'denied',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    wait_for_update: 500
+  });
+  try {
+    if (localStorage.getItem('igormaragno_cookie_consent') === 'granted') {
+      gtag('consent', 'update', { analytics_storage: 'granted' });
+    }
+  } catch (e) {}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HZHGDB1P9F"></script>
+<script>
+  gtag('js', new Date());
+  gtag('config', 'G-HZHGDB1P9F');
+</script>
 <title>Informativa Privacy | Igor Maragno</title>
 <meta name="description" content="Informativa sul trattamento dei dati personali ai sensi dell'art. 13 del Regolamento (UE) 2016/679 (GDPR) per il sito igormaragno.it.">
 <meta name="robots" content="index, follow">
@@ -11,6 +32,7 @@
 <style>
   :root{
     --ink:#0f1f33;
+    --ink-2:#1b314d;
     --text:#253447;
     --muted:#56667a;
     --bg:#ffffff;
@@ -59,6 +81,72 @@
     font-size:.9rem;
   }
   footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:13px 22px;
+    border-radius:10px;
+    font-weight:700;
+    text-decoration:none;
+    border:2px solid transparent;
+    transition:background .15s,color .15s,border-color .15s,transform .1s;
+    text-align:center;
+    cursor:pointer;
+    font-size:1rem;
+    line-height:1.25;
+    font-family:inherit;
+  }
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent-dark)}
+  .btn-ink{background:var(--ink);color:#fff}
+  .btn-ink:hover{background:var(--ink-2)}
+  .cookie-banner{
+    position:fixed;
+    left:16px;
+    right:16px;
+    bottom:16px;
+    z-index:40;
+    max-width:720px;
+    margin:0 auto;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:14px;
+    box-shadow:0 16px 40px rgba(15,31,51,.16);
+    padding:18px 20px;
+  }
+  .cookie-banner[hidden]{display:none}
+  .cookie-banner-title{
+    margin:0 0 8px;
+    font-size:1.02rem;
+    font-weight:800;
+    color:var(--ink);
+  }
+  .cookie-banner p{margin:0;font-size:.94rem;color:var(--text)}
+  .cookie-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:14px;
+  }
+  .cookie-actions .btn{
+    flex:1 1 140px;
+    min-height:46px;
+  }
+  .cookie-prefs{
+    background:none;
+    border:0;
+    padding:0;
+    color:var(--accent-dark);
+    font:inherit;
+    cursor:pointer;
+    text-decoration:underline;
+  }
+  .cookie-prefs:hover{color:var(--accent)}
+  @media (max-width:640px){
+    .cookie-banner{left:10px;right:10px;bottom:10px;padding:16px}
+  }
 </style>
 </head>
 <body>
@@ -72,7 +160,7 @@
 <main>
   <div class="wrap">
     <h1>Informativa sul trattamento dei dati personali</h1>
-    <p class="meta">Ai sensi dell'art. 13 del Regolamento (UE) 2016/679 (GDPR) · Ultimo aggiornamento: 19 dicembre 2026</p>
+    <p class="meta">Ai sensi dell'art. 13 del Regolamento (UE) 2016/679 (GDPR) · Ultimo aggiornamento: 23 dicembre 2026</p>
 
     <div class="box">
       <strong>Titolare del trattamento</strong><br>
@@ -91,7 +179,7 @@
     <p>I dati sono trattati con strumenti elettronici nel rispetto delle misure di sicurezza adeguate. Per l'erogazione tecnica del sito e la ricezione delle richieste sono utilizzati:</p>
     <ul>
       <li><strong>GitHub Pages</strong> (hosting statico del sito web);</li>
-      <li><strong>FormSubmit.co</strong> (servizio tecnico di inoltro delle richieste inviate dal modulo contatti verso la casella email del Titolare, senza archiviazione permanente di database marketing);</li>
+      <li><strong>Formspree</strong> (servizio tecnico di inoltro delle richieste inviate dal modulo contatti verso la casella email del Titolare, tramite <code>https://formspree.io/f/xeaklydr</code>, senza archiviazione permanente di database marketing);</li>
       <li><strong>OVHcloud (Zimbra)</strong> (servizio di posta elettronica per la ricezione e la gestione delle email su <code>info@igormaragno.it</code>).</li>
     </ul>
 
@@ -99,18 +187,81 @@
     <p>I dati raccolti tramite il modulo di contatto vengono conservati per il tempo strettamente necessario a gestire la richiesta e le eventuali trattative commerciali (di norma non oltre 12 mesi dall'ultimo contatto utile), salvo l'instaurazione di un rapporto professionale che comporti obblighi di conservazione fiscale o contrattuale previsti dalla legge.</p>
 
     <h2>5. Cookie e tracciamento</h2>
-    <p>Il sito <strong>igormaragno.it</strong> non utilizza cookie di profilazione, pixel pubblicitari né strumenti di tracciamento di terze parti. Possono essere registrati esclusivamente log tecnici di navigazione (es. indirizzo IP) da parte del provider di hosting per motivi di sicurezza e continuità del servizio.</p>
+    <p>Il sito <strong>igormaragno.it</strong> usa un salvataggio tecnico della preferenza cookie e, solo previo consenso esplicito, Google Analytics 4 per statistiche aggregate di navigazione. I dettagli sono descritti nella <a href="#cookie">Cookie Policy</a>. Possono essere registrati log tecnici di navigazione (es. indirizzo IP) da parte del provider di hosting per motivi di sicurezza e continuità del servizio.</p>
 
     <h2>6. Diritti dell'interessato</h2>
     <p>In ogni momento è possibile esercitare i diritti previsti dagli articoli 15–22 del GDPR (accesso ai dati, rettifica, cancellazione, limitazione del trattamento, opposizione e portabilità) scrivendo a <a href="mailto:info@igormaragno.it">info@igormaragno.it</a>. È inoltre sempre possibile proporre reclamo all'Autorità Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" rel="noopener noreferrer">garanteprivacy.it</a>).</p>
+
+    <h2 id="cookie">Cookie Policy</h2>
+    <p>Questa sezione descrive i cookie e gli strumenti di memorizzazione usati su <strong>igormaragno.it</strong>.</p>
+    <ul>
+      <li><strong>Preferenza cookie (strumento tecnico):</strong> la scelta espressa nel banner (accettazione o rifiuto) viene salvata nel <code>localStorage</code> del browser, con la chiave <code>igormaragno_cookie_consent</code>. Serve solo a ricordare la preferenza e a non riproporre il banner a ogni visita. Non è un cookie di profilazione e resta sul dispositivo dell'utente.</li>
+      <li><strong>Google Analytics 4</strong> (identificativo <code>G-HZHGDB1P9F</code>): strumento di statistica fornito da Google. Si attiva solo dopo un consenso esplicito tramite il pulsante <strong>Accetta</strong>. In quel caso viene aggiornato il consenso <code>analytics_storage</code> a <code>granted</code>. Se l'utente sceglie <strong>Rifiuta</strong>, <code>analytics_storage</code> resta <code>denied</code> e Analytics non usa cookie di misurazione. I consensi pubblicitari (<code>ad_storage</code>, <code>ad_user_data</code>, <code>ad_personalization</code>) restano sempre negati.</li>
+    </ul>
+    <p>Il consenso può essere modificato in qualsiasi momento dal link <strong>Preferenze cookie</strong> nel footer del sito. Per maggiori informazioni sul trattamento da parte di Google: <a href="https://policies.google.com/privacy" rel="noopener noreferrer">policies.google.com/privacy</a>.</p>
   </div>
 </main>
 
 <footer>
   <div class="wrap">
     <span>© 2026 Igor Maragno — P.IVA 05230220286 · Padova (Veneto)</span>
-    <span><a href="/">Home</a> · <a href="mailto:info@igormaragno.it">info@igormaragno.it</a></span>
+    <span><a href="/">Home</a> · <button type="button" class="cookie-prefs" id="cookie-prefs">Preferenze cookie</button> · <a href="mailto:info@igormaragno.it">info@igormaragno.it</a></span>
   </div>
 </footer>
+
+<div id="cookie-banner" class="cookie-banner" role="dialog" aria-labelledby="cookie-banner-title" aria-describedby="cookie-banner-text" hidden>
+  <p id="cookie-banner-title" class="cookie-banner-title">Cookie e privacy</p>
+  <p id="cookie-banner-text">Salviamo in locale la tua scelta sui cookie. Google Analytics 4 si attiva solo se accetti. Puoi cambiare idea in qualsiasi momento. <a href="/privacy.html#cookie">Cookie Policy</a></p>
+  <div class="cookie-actions">
+    <button type="button" class="btn btn-primary" id="cookie-accept">Accetta</button>
+    <button type="button" class="btn btn-ink" id="cookie-reject">Rifiuta</button>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var KEY = 'igormaragno_cookie_consent';
+    var banner = document.getElementById('cookie-banner');
+    var acceptBtn = document.getElementById('cookie-accept');
+    var rejectBtn = document.getElementById('cookie-reject');
+    var prefsBtn = document.getElementById('cookie-prefs');
+
+    function getChoice() {
+      try { return localStorage.getItem(KEY); } catch (e) { return null; }
+    }
+    function setChoice(value) {
+      try { localStorage.setItem(KEY, value); } catch (e) {}
+    }
+    function hideBanner() { if (banner) banner.hidden = true; }
+    function showBanner() { if (banner) banner.hidden = false; }
+    function applyConsent(granted) {
+      if (typeof gtag === 'function') {
+        gtag('consent', 'update', {
+          analytics_storage: granted ? 'granted' : 'denied',
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied'
+        });
+      }
+    }
+
+    if (!getChoice()) showBanner();
+
+    if (acceptBtn) acceptBtn.addEventListener('click', function () {
+      setChoice('granted');
+      applyConsent(true);
+      hideBanner();
+    });
+    if (rejectBtn) rejectBtn.addEventListener('click', function () {
+      setChoice('denied');
+      applyConsent(false);
+      hideBanner();
+    });
+    if (prefsBtn) prefsBtn.addEventListener('click', function () {
+      showBanner();
+      if (acceptBtn) acceptBtn.focus();
+    });
+  })();
+</script>
 </body>
 </html>
