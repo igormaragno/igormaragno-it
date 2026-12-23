@@ -3,10 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    analytics_storage: 'denied',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    wait_for_update: 500
+  });
+  try {
+    if (localStorage.getItem('igormaragno_cookie_consent') === 'granted') {
+      gtag('consent', 'update', { analytics_storage: 'granted' });
+    }
+  } catch (e) {}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HZHGDB1P9F"></script>
+<script>
+  gtag('js', new Date());
+  gtag('config', 'G-HZHGDB1P9F');
+</script>
 <title>Igor Maragno | Sistemi operativi per PMI: meno ore perse, più preventivi chiusi</title>
 <meta name="description" content="Installo nelle PMI sistemi operativi pronti in 30 giorni per gestire richieste email, chiamate perse, CRM e bozze di preventivo da vocale. Meno errori, più fatturato recuperato, senza cambiare gestionale.">
 <meta name="robots" content="index, follow">
-<meta name="google-site-verification" content="a4fqBYzo_XOvQpggO4KX524pxHJWXRrlDO3zvzlXEE4">
+<meta name="google-site-verification" content="W2OCowVgAUhyCZR4QAaQPBx04EZhVAzkpGOYn3irlcY" />
 <link rel="canonical" href="https://igormaragno.it/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:site_name" content="Igor Maragno">
@@ -369,7 +390,17 @@
   .entry-card.primary{border-color:#b2dad7;background:var(--bg-tint)}
   .entry-card ul{padding-left:18px;margin:8px 0 20px;font-size:.96rem}
   .entry-card li{margin-bottom:7px}
-  .entry-card .btn{margin-top:auto;align-self:flex-start}
+  .entry-card .btn{align-self:flex-start}
+  .entry-card .entry-actions{
+    margin-top:auto;
+    min-height:86px;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  @media (max-width:860px){
+    .entry-card .entry-actions{min-height:0}
+  }
 
   /* Laboratorio */
   .lab{background:var(--ink);color:#d7e0ea;border-radius:18px;padding:40px}
@@ -454,6 +485,64 @@
   .form-status.ok{display:block;background:var(--accent-soft);border:1px solid var(--accent);color:var(--accent-dark)}
   .form-status.err{display:block;background:var(--no-bg);border:1px solid var(--no);color:var(--no)}
   .btn:disabled{opacity:.65;cursor:wait}
+
+  /* Calendario demo */
+  .cal-direct{
+    margin:12px 0 0;
+    font-size:.95rem;
+  }
+  .cal-direct a{
+    font-weight:600;
+    text-decoration:none;
+  }
+  .cal-direct a:hover{text-decoration:underline}
+
+  /* Banner cookie */
+  .cookie-banner{
+    position:fixed;
+    left:16px;
+    right:16px;
+    bottom:16px;
+    z-index:40;
+    max-width:720px;
+    margin:0 auto;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:14px;
+    box-shadow:0 16px 40px rgba(15,31,51,.16);
+    padding:18px 20px;
+  }
+  .cookie-banner[hidden]{display:none}
+  .cookie-banner-title{
+    margin:0 0 8px;
+    font-size:1.02rem;
+    font-weight:800;
+    color:var(--ink);
+  }
+  .cookie-banner p{margin:0;font-size:.94rem;color:var(--text)}
+  .cookie-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:14px;
+  }
+  .cookie-actions .btn{
+    flex:1 1 140px;
+    min-height:46px;
+  }
+  .cookie-prefs{
+    background:none;
+    border:0;
+    padding:0;
+    color:var(--accent-dark);
+    font:inherit;
+    cursor:pointer;
+    text-decoration:underline;
+  }
+  .cookie-prefs:hover{color:var(--accent)}
+  @media (max-width:640px){
+    .cookie-banner{left:10px;right:10px;bottom:10px;padding:16px}
+  }
 </style>
 </head>
 <body>
@@ -487,6 +576,9 @@
           <a class="btn btn-primary" href="#contatto" data-entry="Demo pratica dal vivo (20 minuti)">Prenota una demo pratica di 20 minuti</a>
           <a class="btn btn-ghost" href="#iniziare">Oppure richiedi il Check-up operativo</a>
         </div>
+        <p class="cal-direct">
+          <a href="https://calendar.app.google/kciFjiFphuQRbEz19" target="_blank" rel="noopener noreferrer">Oppure scegli subito giorno e ora sul calendario →</a>
+        </p>
         <ul class="hero-points">
           <li>Operativo in 30 giorni</li>
           <li>Nessun cambio di gestionale</li>
@@ -706,7 +798,12 @@
             <li>Capire in 20 minuti se il sistema porta ore risparmiate e preventivi recuperati</li>
             <li>Zero impegno: se non ha senso per i tuoi volumi, te lo dico subito</li>
           </ul>
-          <a class="btn btn-primary" href="#contatto" data-entry="Demo pratica dal vivo (20 minuti)">Prenota la demo di 20 minuti</a>
+          <div class="entry-actions">
+            <a class="btn btn-primary" href="#contatto" data-entry="Demo pratica dal vivo (20 minuti)">Prenota la demo di 20 minuti</a>
+            <p class="cal-direct">
+              <a href="https://calendar.app.google/kciFjiFphuQRbEz19" target="_blank" rel="noopener noreferrer">Oppure scegli subito giorno e ora sul calendario →</a>
+            </p>
+          </div>
         </article>
 
         <article class="entry-card">
@@ -718,7 +815,9 @@
             <li>Report concreto con i colli di bottiglia prioritari, stima delle ore recuperabili e costi certi</li>
             <li><strong>Importo interamente scalabile</strong> dal setup del primo progetto se decidi di partire</li>
           </ul>
-          <a class="btn btn-ink" href="#contatto" data-entry="Check-up operativo in azienda">Richiedi il Check-up operativo</a>
+          <div class="entry-actions">
+            <a class="btn btn-ink" href="#contatto" data-entry="Check-up operativo in azienda">Richiedi il Check-up operativo</a>
+          </div>
         </article>
       </div>
     </div>
@@ -796,6 +895,9 @@
         <span class="eyebrow">Contatto diretto</span>
         <h2 id="cont-t">Prenota la demo dal vivo di 20 minuti o richiedi il Check-up</h2>
         <p class="lead">Scrivimi qual è il collo di bottiglia che oggi ti fa perdere più ore o preventivi. Ti rispondo personalmente per fissare la demo pratica sul tuo caso reale.</p>
+        <p class="cal-direct">
+          <a href="https://calendar.app.google/kciFjiFphuQRbEz19" target="_blank" rel="noopener noreferrer">Oppure scegli subito giorno e ora sul calendario →</a>
+        </p>
         <div class="contact-meta">
           <p><strong>Igor Maragno</strong> · Padova (Veneto) · Operativo in tutta Italia</p>
           <p>Email dedicata: <a href="mailto:info@igormaragno.it?subject=Richiesta%20demo%20pratica%2020%20minuti">info@igormaragno.it</a></p>
@@ -850,9 +952,18 @@
 <footer>
   <div class="wrap">
     <span>© <span id="anno"></span> Igor Maragno — P.IVA 05230220286 · Padova (Veneto) · Sistemi operativi per PMI</span>
-    <span><a href="/privacy.html">Privacy Policy</a> · <a href="mailto:info@igormaragno.it">info@igormaragno.it</a></span>
+    <span><a href="/privacy.html">Privacy Policy</a> · <button type="button" class="cookie-prefs" id="cookie-prefs">Preferenze cookie</button> · <a href="mailto:info@igormaragno.it">info@igormaragno.it</a></span>
   </div>
 </footer>
+
+<div id="cookie-banner" class="cookie-banner" role="dialog" aria-labelledby="cookie-banner-title" aria-describedby="cookie-banner-text" hidden>
+  <p id="cookie-banner-title" class="cookie-banner-title">Cookie e privacy</p>
+  <p id="cookie-banner-text">Salviamo in locale la tua scelta sui cookie. Google Analytics 4 si attiva solo se accetti. Puoi cambiare idea in qualsiasi momento. <a href="/privacy.html#cookie">Cookie Policy</a></p>
+  <div class="cookie-actions">
+    <button type="button" class="btn btn-primary" id="cookie-accept">Accetta</button>
+    <button type="button" class="btn btn-ink" id="cookie-reject">Rifiuta</button>
+  </div>
+</div>
 
 <script>
   document.getElementById('anno').textContent = new Date().getFullYear();
@@ -956,6 +1067,50 @@
       btn.textContent = 'Invia richiesta a info@igormaragno.it';
     });
   });
+
+  (function () {
+    var KEY = 'igormaragno_cookie_consent';
+    var banner = document.getElementById('cookie-banner');
+    var acceptBtn = document.getElementById('cookie-accept');
+    var rejectBtn = document.getElementById('cookie-reject');
+    var prefsBtn = document.getElementById('cookie-prefs');
+
+    function getChoice() {
+      try { return localStorage.getItem(KEY); } catch (e) { return null; }
+    }
+    function setChoice(value) {
+      try { localStorage.setItem(KEY, value); } catch (e) {}
+    }
+    function hideBanner() { if (banner) banner.hidden = true; }
+    function showBanner() { if (banner) banner.hidden = false; }
+    function applyConsent(granted) {
+      if (typeof gtag === 'function') {
+        gtag('consent', 'update', {
+          analytics_storage: granted ? 'granted' : 'denied',
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied'
+        });
+      }
+    }
+
+    if (!getChoice()) showBanner();
+
+    if (acceptBtn) acceptBtn.addEventListener('click', function () {
+      setChoice('granted');
+      applyConsent(true);
+      hideBanner();
+    });
+    if (rejectBtn) rejectBtn.addEventListener('click', function () {
+      setChoice('denied');
+      applyConsent(false);
+      hideBanner();
+    });
+    if (prefsBtn) prefsBtn.addEventListener('click', function () {
+      showBanner();
+      if (acceptBtn) acceptBtn.focus();
+    });
+  })();
 </script>
 </body>
 </html>
