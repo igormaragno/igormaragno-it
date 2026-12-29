@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    analytics_storage: 'denied',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    wait_for_update: 500
+  });
+  try {
+    if (localStorage.getItem('igormaragno_cookie_consent') === 'granted') {
+      gtag('consent', 'update', { analytics_storage: 'granted' });
+    }
+  } catch (e) {}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HZHGDB1P9F"></script>
+<script>
+  gtag('js', new Date());
+  gtag('config', 'G-HZHGDB1P9F');
+</script>
+<title>Mini-diagnosi gratuita di 20 minuti | Igor Maragno</title>
+<meta name="description" content="Mini-diagnosi gratuita di 20 minuti per titolari di PMI: individuiamo un processo ripetitivo da migliorare, i primi interventi possibili e come misurare il risultato in tempo e costi. Videochiamata Google Meet, senza impegno.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://igormaragno.it/mini-diagnosi/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:site_name" content="Igor Maragno">
+<meta property="og:title" content="Mini-diagnosi gratuita di 20 minuti | Igor Maragno">
+<meta property="og:description" content="In 20 minuti individuiamo un processo ripetitivo da migliorare, i primi interventi possibili e come misurare il risultato in tempo e costi. Senza impegno.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://igormaragno.it/mini-diagnosi/">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mini-diagnosi gratuita di 20 minuti | Igor Maragno">
+<meta name="twitter:description" content="Per titolari di PMI: 20 minuti in videochiamata per individuare un processo ripetitivo da migliorare. Gratuita e senza impegno.">
+<style>
+  :root{
+    --ink:#0f1f33;
+    --ink-2:#1b314d;
+    --text:#253447;
+    --muted:#56667a;
+    --bg:#ffffff;
+    --bg-soft:#f4f7fa;
+    --bg-tint:#eef5f5;
+    --line:#dce3ec;
+    --accent:#0f6e6b;
+    --accent-dark:#0a5250;
+    --accent-soft:#e2f2f1;
+    --radius:14px;
+    --max:1140px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--text);
+    background:var(--bg);
+    line-height:1.6;
+    font-size:17px;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:var(--accent-dark)}
+  img,svg{max-width:100%}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+  h1,h2,h3{color:var(--ink);line-height:1.2;margin:0 0 14px}
+  h1{font-size:clamp(2rem,4.2vw,3.05rem);letter-spacing:-.025em}
+  h2{font-size:clamp(1.45rem,2.6vw,1.95rem);letter-spacing:-.015em}
+  h3{font-size:1.18rem}
+  p{margin:0 0 14px}
+  .lead{font-size:1.12rem;color:var(--muted);max-width:720px}
+  .eyebrow{
+    display:inline-block;
+    font-size:.8rem;
+    font-weight:700;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--accent-dark);
+    margin-bottom:10px;
+  }
+
+  header{
+    position:sticky;
+    top:0;
+    z-index:20;
+    background:rgba(255,255,255,.96);
+    border-bottom:1px solid var(--line);
+    backdrop-filter:saturate(150%) blur(8px);
+  }
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    min-height:68px;
+    gap:16px;
+    padding-top:8px;
+    padding-bottom:8px;
+  }
+  .brand{
+    font-weight:800;
+    color:var(--ink);
+    text-decoration:none;
+    font-size:1.12rem;
+    letter-spacing:-.01em;
+    white-space:nowrap;
+  }
+  .brand span{color:var(--accent)}
+  .nav ul{
+    display:flex;
+    gap:22px;
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+  .nav ul a{
+    color:var(--text);
+    text-decoration:none;
+    font-size:.94rem;
+    font-weight:500;
+  }
+  .nav ul a:hover{color:var(--accent-dark)}
+  .nav-cta{padding:10px 16px;font-size:.93rem;white-space:nowrap}
+  @media (max-width:920px){.nav ul{display:none}}
+  @media (max-width:420px){
+    .nav{gap:10px}
+    .brand{font-size:1.02rem}
+    .nav-cta{padding:9px 12px;font-size:.88rem}
+  }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:13px 22px;
+    border-radius:10px;
+    font-weight:700;
+    text-decoration:none;
+    border:2px solid transparent;
+    transition:background .15s,color .15s,border-color .15s,transform .1s;
+    text-align:center;
+    cursor:pointer;
+    font-size:1rem;
+    line-height:1.25;
+  }
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent-dark)}
+  .btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent-dark)}
+  .btn-ink{background:var(--ink);color:#fff}
+  .btn-ink:hover{background:var(--ink-2)}
+
+  .hero{
+    background:linear-gradient(180deg,#f2f6fa 0%,#ffffff 100%);
+    padding:68px 0 60px;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .hero-points{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px 22px;
+    list-style:none;
+    padding:0;
+    margin:22px 0 0;
+    font-size:.94rem;
+    color:var(--muted);
+  }
+  .hero-points li{display:flex;align-items:center;gap:7px}
+  .hero-points li::before{
+    content:"✓";
+    color:var(--accent);
+    font-weight:800;
+  }
+
+  section{padding:72px 0}
+  .soft{background:var(--bg-soft)}
+  .section-head{max-width:780px;margin-bottom:36px}
+  @media (max-width:640px){
+    section{padding:52px 0}
+    .hero{padding:44px 0 42px}
+  }
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media (max-width:960px){.cards{grid-template-columns:1fr}}
+  .card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:26px;
+  }
+  .card .num{font-weight:800;color:var(--accent);font-size:.82rem;letter-spacing:.08em;display:block;margin-bottom:10px}
+  .card p{margin:0;font-size:.96rem}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media (max-width:900px){.steps{grid-template-columns:1fr}}
+  .steps article{
+    padding:22px;
+    background:#fff;
+    border-radius:0 12px 12px 0;
+    border:1px solid var(--line);
+    border-left:4px solid var(--accent);
+  }
+  .steps p{margin:0;font-size:.96rem}
+
+  .about{
+    background:var(--bg-tint);
+    border:1px solid #b2dad7;
+    border-radius:16px;
+    padding:28px;
+  }
+  .about p:last-child{margin:0}
+
+  .cta-box{
+    background:var(--ink);
+    color:#d7e0ea;
+    border-radius:18px;
+    padding:40px;
+  }
+  .cta-box h2{color:#fff}
+  .cta-box .eyebrow{color:#7fd1cd}
+  .cta-box p{max-width:720px}
+  .cta-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .cta-box .btn-ghost{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
+  .cta-box .btn-ghost:hover{border-color:#7fd1cd;color:#fff}
+  @media (max-width:640px){.cta-box{padding:28px 20px}}
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:30px 0;
+    color:var(--muted);
+    font-size:.92rem;
+    background:#fff;
+  }
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+  .cookie-banner{
+    position:fixed;
+    left:16px;
+    right:16px;
+    bottom:16px;
+    z-index:40;
+    max-width:720px;
+    margin:0 auto;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:14px;
+    box-shadow:0 16px 40px rgba(15,31,51,.16);
+    padding:18px 20px;
+  }
+  .cookie-banner[hidden]{display:none}
+  .cookie-banner-title{
+    margin:0 0 8px;
+    font-size:1.02rem;
+    font-weight:800;
+    color:var(--ink);
+  }
+  .cookie-banner p{margin:0;font-size:.94rem;color:var(--text)}
+  .cookie-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:14px;
+  }
+  .cookie-actions .btn{
+    flex:1 1 140px;
+    min-height:46px;
+  }
+  .cookie-prefs{
+    background:none;
+    border:0;
+    padding:0;
+    color:var(--accent-dark);
+    font:inherit;
+    cursor:pointer;
+    text-decoration:underline;
+  }
+  .cookie-prefs:hover{color:var(--accent)}
+  @media (max-width:640px){
+    .cookie-banner{left:10px;right:10px;bottom:10px;padding:16px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/">Igor Maragno<span>.</span></a>
+    <nav aria-label="Navigazione principale">
+      <ul>
+        <li><a href="/#soluzioni">Cosa risolvo</a></li>
+        <li><a href="/#pacchetti">Pacchetti</a></li>
+        <li><a href="/#iniziare">Come iniziare</a></li>
+        <li><a href="/mini-diagnosi/" aria-current="page">Mini-diagnosi</a></li>
+        <li><a href="/#faq">Domande</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary nav-cta" href="https://calendar.app.google/kciFjiFphuQRbEz19" target="_blank" rel="noopener noreferrer">Prenota ora</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Offerta gratuita · Per titolari di PMI</span>
+      <h1>Mini-diagnosi gratuita di 20 minuti</h1>
+      <p class="lead">In una videochiamata breve guardiamo un processo ripetitivo della tua azienda, i primi interventi possibili e come misurare il risultato in tempo e costi. Nessun impegno e nessuna presentazione teorica.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://calendar.app.google/kciFjiFphuQRbEz19" target="_blank" rel="noopener noreferrer">Prenota sul calendario</a>
+        <a class="btn btn-ghost" href="/#contatto">Oppure scrivimi dal modulo contatti</a>
+      </div>
+      <ul class="hero-points">
+        <li>20 minuti in Google Meet</li>
+        <li>Gratuita e senza impegno</li>
+        <li>Calata su un processo reale della tua PMI</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="soft" aria-labelledby="ricevi-t">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Cosa ricevi</span>
+        <h2 id="ricevi-t">Tre cose concrete, in 20 minuti</h2>
+        <p class="lead">La mini-diagnosi serve a capire se un intervento è utile sul lavoro quotidiano della tua azienda, prima di parlare di pacchetti o installazioni.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <span class="num">01</span>
+          <h3>Un processo ripetitivo da migliorare</h3>
+          <p>Individuiamo insieme un’attività che oggi vi fa perdere tempo: richieste, telefonate, preventivi o un altro passaggio operativo che si ripete.</p>
+        </article>
+        <article class="card">
+          <span class="num">02</span>
+          <h3>I primi interventi possibili</h3>
+          <p>Ti indico i primi passi concreti per alleggerire quel processo, senza cambiare gestionale e senza stravolgere il modo di lavorare del team.</p>
+        </article>
+        <article class="card">
+          <span class="num">03</span>
+          <h3>Come misurare il risultato</h3>
+          <p>Definiamo come verificare, in tempo e costi, se l’intervento ha senso per i volumi e l’organizzazione della tua PMI.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="come-t">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Come funziona</span>
+        <h2 id="come-t">Una videochiamata breve, senza impegno</h2>
+      </div>
+      <div class="steps">
+        <article>
+          <h3>Scegli giorno e ora</h3>
+          <p>Prenoti dal calendario lo slot che ti è più comodo. In alternativa puoi scrivere dal modulo contatti della home.</p>
+        </article>
+        <article>
+          <h3>20 minuti su Google Meet</h3>
+          <p>Ci colleghiamo in videochiamata. Mi racconti come lavorate oggi e quale attività vi fa perdere più tempo.</p>
+        </article>
+        <article>
+          <h3>Nessun impegno</h3>
+          <p>Alla fine hai un quadro chiaro. Se per i vostri volumi non ha senso andare oltre, te lo dico subito.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="soft" aria-labelledby="chi-t">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Chi sono</span>
+        <h2 id="chi-t">Igor Maragno</h2>
+      </div>
+      <div class="about">
+        <p>Dal 2022 formo persone e professionisti su informatica e sistemi AI per enti accreditati: oggi porto quella stessa chiarezza direttamente nei processi operativi delle PMI.</p>
+        <p>Lavoro direttamente con titolari e responsabili operativi, in presenza nel padovano e in Veneto oppure da remoto in tutta Italia.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="prenota-t">
+    <div class="wrap">
+      <div class="cta-box">
+        <span class="eyebrow">Prenota ora</span>
+        <h2 id="prenota-t">Fissa la mini-diagnosi gratuita di 20 minuti</h2>
+        <p>Scegli giorno e ora sul calendario. Se preferisci scrivere, usa il modulo contatti già presente sul sito: ti rispondo personalmente.</p>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="https://calendar.app.google/kciFjiFphuQRbEz19" target="_blank" rel="noopener noreferrer">Prenota sul calendario</a>
+          <a class="btn btn-ghost" href="/#contatto">Vai al modulo contatti</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="anno"></span> Igor Maragno — P.IVA 05230220286 · Padova (Veneto) · Sistemi operativi per PMI</span>
+    <span><a href="/">Home</a> · <a href="/privacy.html">Privacy Policy</a> · <button type="button" class="cookie-prefs" id="cookie-prefs">Preferenze cookie</button> · <a href="mailto:info@igormaragno.it">info@igormaragno.it</a></span>
+  </div>
+</footer>
+
+<div id="cookie-banner" class="cookie-banner" role="dialog" aria-labelledby="cookie-banner-title" aria-describedby="cookie-banner-text" hidden>
+  <p id="cookie-banner-title" class="cookie-banner-title">Cookie e privacy</p>
+  <p id="cookie-banner-text">Salviamo in locale la tua scelta sui cookie. Google Analytics 4 si attiva solo se accetti. Puoi cambiare idea in qualsiasi momento. <a href="/privacy.html#cookie">Cookie Policy</a></p>
+  <div class="cookie-actions">
+    <button type="button" class="btn btn-primary" id="cookie-accept">Accetta</button>
+    <button type="button" class="btn btn-ink" id="cookie-reject">Rifiuta</button>
+  </div>
+</div>
+
+<script>
+  document.getElementById('anno').textContent = new Date().getFullYear();
+
+  (function () {
+    var KEY = 'igormaragno_cookie_consent';
+    var banner = document.getElementById('cookie-banner');
+    var acceptBtn = document.getElementById('cookie-accept');
+    var rejectBtn = document.getElementById('cookie-reject');
+    var prefsBtn = document.getElementById('cookie-prefs');
+
+    function getChoice() {
+      try { return localStorage.getItem(KEY); } catch (e) { return null; }
+    }
+    function setChoice(value) {
+      try { localStorage.setItem(KEY, value); } catch (e) {}
+    }
+    function hideBanner() { if (banner) banner.hidden = true; }
+    function showBanner() { if (banner) banner.hidden = false; }
+    function applyConsent(granted) {
+      if (typeof gtag === 'function') {
+        gtag('consent', 'update', {
+          analytics_storage: granted ? 'granted' : 'denied',
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied'
+        });
+      }
+    }
+
+    if (!getChoice()) showBanner();
+
+    if (acceptBtn) acceptBtn.addEventListener('click', function () {
+      setChoice('granted');
+      applyConsent(true);
+      hideBanner();
+    });
+    if (rejectBtn) rejectBtn.addEventListener('click', function () {
+      setChoice('denied');
+      applyConsent(false);
+      hideBanner();
+    });
+    if (prefsBtn) prefsBtn.addEventListener('click', function () {
+      showBanner();
+      if (acceptBtn) acceptBtn.focus();
+    });
+  })();
+</script>
+</body>
+</html>
