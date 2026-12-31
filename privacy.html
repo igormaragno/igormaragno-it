@@ -80,7 +80,12 @@
     color:var(--muted);
     font-size:.9rem;
   }
-  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+  .footer-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+  .social{display:inline-flex;align-items:center;gap:10px}
+  .social a{display:inline-flex;color:var(--ink);text-decoration:none}
+  .social a:hover{color:var(--accent-dark)}
+  .social svg{display:block}
   .btn{
     display:inline-flex;
     align-items:center;
@@ -166,11 +171,12 @@
       <strong>Titolare del trattamento</strong><br>
       Igor Maragno — P.IVA <strong>05230220286</strong><br>
       Padova (PD), Italia<br>
-      Email di contatto: <a href="mailto:info@igormaragno.it">info@igormaragno.it</a>
+      Email di contatto: <a href="mailto:info@igormaragno.it">info@igormaragno.it</a><br>
+      Altri canali: WhatsApp e prenotazione su Google Calendar
     </div>
 
     <h2>1. Dati raccolti</h2>
-    <p>Attraverso il modulo di contatto o il modulo della mini-diagnosi presenti su <strong>igormaragno.it</strong>, oppure scrivendo direttamente a <a href="mailto:info@igormaragno.it">info@igormaragno.it</a>, vengono raccolti esclusivamente i dati forniti volontariamente dall'interessato: nome e cognome, azienda, settore e numero di persone, indirizzo email, eventuale numero di telefono e informazioni operative inserite nel messaggio.</p>
+    <p>Attraverso il modulo di contatto o il modulo della mini-diagnosi presenti su <strong>igormaragno.it</strong>, scrivendo a <a href="mailto:info@igormaragno.it">info@igormaragno.it</a>, contattando il Titolare su WhatsApp oppure prenotando un appuntamento su Google Calendar, vengono raccolti esclusivamente i dati forniti volontariamente dall'interessato: nome e cognome, azienda, settore e numero di persone, indirizzo email, eventuale numero di telefono e informazioni operative inserite nel messaggio o nella prenotazione.</p>
 
     <h2>2. Finalità e base giuridica del trattamento</h2>
     <p>I dati sono trattati esclusivamente per rispondere alla richiesta di informazioni, fissare la mini-diagnosi gratuita di 15 minuti o valutare il Check-up operativo richiesto dall'utente. La base giuridica è l'esecuzione di misure precontrattuali adottate su richiesta dell'interessato (art. 6, par. 1, lett. b, GDPR). Non viene effettuata alcuna attività di newsletter automatizzata, profilazione o cessione a terzi per scopi pubblicitari.</p>
@@ -180,7 +186,9 @@
     <ul>
       <li><strong>GitHub Pages</strong> (hosting statico del sito web);</li>
       <li><strong>Formspree</strong> (servizio tecnico di inoltro delle richieste inviate dal modulo contatti verso la casella email del Titolare, tramite <code>https://formspree.io/f/xeaklydr</code>, senza archiviazione permanente di database marketing);</li>
-      <li><strong>OVHcloud (Zimbra)</strong> (servizio di posta elettronica per la ricezione e la gestione delle email su <code>info@igormaragno.it</code>).</li>
+      <li><strong>OVHcloud (Zimbra)</strong> (servizio di posta elettronica per la ricezione e la gestione delle email su <code>info@igormaragno.it</code>);</li>
+      <li><strong>WhatsApp</strong> (canale di contatto per messaggi inviati volontariamente dall'interessato);</li>
+      <li><strong>Google Calendar</strong> (servizio di prenotazione degli appuntamenti per la mini-diagnosi).</li>
     </ul>
 
     <h2>4. Periodo di conservazione</h2>
@@ -205,7 +213,14 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Igor Maragno — P.IVA 05230220286 · Padova (Veneto)</span>
-    <span><a href="/">Home</a> · <button type="button" class="cookie-prefs" id="cookie-prefs">Preferenze cookie</button> · <a href="mailto:info@igormaragno.it">info@igormaragno.it</a></span>
+    <span class="footer-links">
+      <a href="/">Home</a> · <button type="button" class="cookie-prefs" id="cookie-prefs">Preferenze cookie</button> · <a href="mailto:info@igormaragno.it">info@igormaragno.it</a>
+      <span class="social">
+        <a href="https://www.linkedin.com/in/igormaragno/" rel="noopener noreferrer" aria-label="LinkedIn Igor Maragno"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.88 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8.5h4V23h-4V8.5zM8.5 8.5h3.8v2h.05c.53-1 1.84-2.05 3.79-2.05 4.05 0 4.8 2.67 4.8 6.14V23h-4v-6.6c0-1.57-.03-3.6-2.19-3.6-2.19 0-2.53 1.71-2.53 3.48V23h-4V8.5z"/></svg></a>
+        <a href="https://www.instagram.com/igormaragno.ai/" target="_blank" rel="noopener noreferrer" aria-label="Instagram igormaragno.ai"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm0 2a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H7zm5 2.8A4.2 4.2 0 1 1 7.8 12 4.2 4.2 0 0 1 12 7.8zm0 2A2.2 2.2 0 1 0 14.2 12 2.2 2.2 0 0 0 12 9.8zM17.4 6.6a1 1 0 1 1-1 1 1 1 0 0 1 1-1z"/></svg></a>
+        <a href="https://www.facebook.com/igormaragnoai/" target="_blank" rel="noopener noreferrer" aria-label="Facebook Igor Maragno AI"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h2.6l.4-3H13v-2c0-.6.4-1 1-1z"/></svg></a>
+      </span>
+    </span>
   </div>
 </footer>
 

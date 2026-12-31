@@ -25,13 +25,13 @@
   gtag('config', 'G-HZHGDB1P9F');
 </script>
 <title>Mini-diagnosi gratuita | Igor Maragno</title>
-<meta name="description" content="Mini-diagnosi gratuita di 15 minuti per PMI: scopri dove l'azienda perde tempo tra richieste, chiamate e preventivi. Senza impegno e senza cambiare gestionale.">
+<meta name="description" content="Prenota la mini-diagnosi gratuita di 15 minuti: scopri dove la tua PMI perde tempo tra richieste, chiamate e preventivi. Senza impegno e senza cambiare gestionale.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://igormaragno.it/mini-diagnosi">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:site_name" content="Igor Maragno">
 <meta property="og:title" content="Mini-diagnosi gratuita: scopri in 15 minuti dove la tua azienda perde tempo">
-<meta property="og:description" content="Quattro domande sul tuo lavoro quotidiano. In 15 minuti individuiamo il collo di bottiglia che oggi vi porta via più ore. Gratuita e senza obbligo.">
+<meta property="og:description" content="Prenota i 15 minuti sul calendario oppure scrivi su WhatsApp. Gratuita e senza obbligo.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://igormaragno.it/mini-diagnosi">
 <meta property="og:locale" content="it_IT">
@@ -152,6 +152,8 @@
   .btn-ghost:hover{border-color:var(--accent);color:var(--accent-dark)}
   .btn-ink{background:var(--ink);color:#fff}
   .btn-ink:hover{background:var(--ink-2)}
+  .btn-whatsapp{background:#128c7e;color:#fff}
+  .btn-whatsapp:hover{background:#0e6e63}
 
   .hero{
     background:linear-gradient(180deg,#f2f6fa 0%,#ffffff 100%);
@@ -262,6 +264,30 @@
     accent-color:var(--accent);
   }
   .consent span{font-size:.94rem;line-height:1.45}
+  .confirm{
+    display:none;
+    gap:16px;
+    align-items:center;
+    background:#fff;
+    border:1px solid var(--accent);
+    border-radius:16px;
+    padding:22px;
+    box-shadow:0 10px 28px rgba(15,31,51,.05);
+  }
+  .confirm.show{display:flex}
+  .confirm img{
+    width:96px;
+    height:96px;
+    object-fit:cover;
+    border-radius:50%;
+    border:2px solid var(--accent-soft);
+    flex:0 0 auto;
+  }
+  .confirm-name{margin:0 0 6px;font-weight:800;color:var(--ink);font-size:1.08rem}
+  .confirm p{margin:0;color:var(--text)}
+  @media (max-width:640px){
+    .confirm{flex-direction:column;align-items:flex-start}
+  }
 
   footer{
     border-top:1px solid var(--line);
@@ -270,7 +296,12 @@
     font-size:.92rem;
     background:#fff;
   }
-  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+  .footer-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+  .social{display:inline-flex;align-items:center;gap:10px}
+  .social a{display:inline-flex;color:var(--ink);text-decoration:none}
+  .social a:hover{color:var(--accent-dark)}
+  .social svg{display:block}
   .form-status{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:.93rem;display:none}
   .form-status.ok{display:block;background:var(--accent-soft);border:1px solid var(--accent);color:var(--accent-dark)}
   .form-status.err{display:block;background:var(--no-bg);border:1px solid var(--no);color:var(--no)}
@@ -340,7 +371,7 @@
         <li><a href="/privacy.html">Privacy</a></li>
       </ul>
     </nav>
-    <a class="btn btn-primary nav-cta" href="#modulo">Richiedi la mini-diagnosi</a>
+    <a class="btn btn-primary nav-cta" href="https://calendar.app.google/kciFjiFphuQRbEz19" target="_blank" rel="noopener">Prenota i tuoi 15 minuti</a>
   </div>
 </header>
 
@@ -352,8 +383,8 @@
       <h1>Mini-diagnosi gratuita: scopri in 15 minuti dove la tua azienda perde tempo</h1>
       <p class="lead">Una conversazione breve e concreta con titolari e responsabili operativi di PMI. Partiamo da come lavorate oggi e individuiamo il collo di bottiglia che vi porta via più ore: richieste in attesa, chiamate perse o preventivi rimandati. <strong>Gratuita e senza obbligo.</strong></p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="#modulo">Compila le 4 domande</a>
-        <a class="btn btn-ghost" href="/#iniziare">Oppure richiedi il Check-up operativo</a>
+        <a class="btn btn-primary" href="https://calendar.app.google/kciFjiFphuQRbEz19" target="_blank" rel="noopener">Prenota i tuoi 15 minuti</a>
+        <a class="btn btn-whatsapp" href="https://wa.me/393891277770?text=Ciao%20Igor%2C%20vorrei%20la%20mini-diagnosi%20gratuita" target="_blank" rel="noopener">Scrivimi su WhatsApp</a>
       </div>
       <ul class="hero-points">
         <li>15 minuti, senza presentazioni teoriche</li>
@@ -374,7 +405,7 @@
         <article class="card">
           <span class="num">01 · COSA FACCIAMO</span>
           <h3>15 minuti sul vostro flusso reale</h3>
-          <p>Mi scrivi quattro informazioni essenziali. Ti ricontatto per una mini-diagnosi di 15 minuti: capiamo insieme dove si perdono ore tra email, telefono, CRM e preventivi.</p>
+          <p>Prenoti i 15 minuti sul calendario, oppure scrivi su WhatsApp. Insieme capiamo dove si perdono ore tra email, telefono, CRM e preventivi.</p>
         </article>
         <article class="card">
           <span class="num">02 · COSA OTTIENI</span>
@@ -422,13 +453,21 @@
   <section id="modulo" class="soft" aria-labelledby="mod-t">
     <div class="wrap contact">
       <div>
-        <span class="eyebrow">Richiesta</span>
-        <h2 id="mod-t">Quattro domande per preparare la mini-diagnosi</h2>
-        <p class="lead">Compila il modulo. Ti rispondo personalmente per fissare i 15 minuti sul caso della tua azienda. Se preferisci, scrivi direttamente a <a href="mailto:info@igormaragno.it?subject=Mini-diagnosi">info@igormaragno.it</a>.</p>
+        <span class="eyebrow">Alternativa</span>
+        <h2 id="mod-t">Preferisci non fissare subito? Lasciami i dati</h2>
+        <p class="lead">Se non vuoi prenotare ora sul calendario, lascia le quattro informazioni qui sotto. In alternativa puoi scrivere a <a href="mailto:info@igormaragno.it?subject=Mini-diagnosi">info@igormaragno.it</a>.</p>
         <div class="contact-meta">
           <p><strong>Igor Maragno</strong> · Padova (Veneto) · Operativo in tutta Italia</p>
           <p>Email dedicata: <a href="mailto:info@igormaragno.it?subject=Mini-diagnosi">info@igormaragno.it</a></p>
           <p>Per un audit su 3–4 processi reali resta disponibile il <a href="/#contatto">Check-up operativo</a>.</p>
+        </div>
+      </div>
+
+      <div id="conferma-invio" class="confirm" role="status" aria-live="polite">
+        <img src="/assets/igor.jpg" alt="Segnaposto: foto di Igor Maragno non presente nel repository" width="96" height="96">
+        <div>
+          <p class="confirm-name">Igor Maragno</p>
+          <p>Richiesta di mini-diagnosi ricevuta. Se preferisci fissare subito, puoi prenotare i 15 minuti sul calendario.</p>
         </div>
       </div>
 
@@ -472,7 +511,14 @@
 <footer>
   <div class="wrap">
     <span>© <span id="anno"></span> Igor Maragno — P.IVA 05230220286 · Padova (Veneto) · Sistemi operativi per PMI</span>
-    <span><a href="/">Home</a> · <a href="/privacy.html">Privacy Policy</a> · <button type="button" class="cookie-prefs" id="cookie-prefs">Preferenze cookie</button> · <a href="mailto:info@igormaragno.it">info@igormaragno.it</a></span>
+    <span class="footer-links">
+      <a href="/">Home</a> · <a href="/privacy.html">Privacy Policy</a> · <button type="button" class="cookie-prefs" id="cookie-prefs">Preferenze cookie</button> · <a href="mailto:info@igormaragno.it">info@igormaragno.it</a>
+      <span class="social">
+        <a href="https://www.linkedin.com/in/igormaragno/" rel="noopener noreferrer" aria-label="LinkedIn Igor Maragno"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.88 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8.5h4V23h-4V8.5zM8.5 8.5h3.8v2h.05c.53-1 1.84-2.05 3.79-2.05 4.05 0 4.8 2.67 4.8 6.14V23h-4v-6.6c0-1.57-.03-3.6-2.19-3.6-2.19 0-2.53 1.71-2.53 3.48V23h-4V8.5z"/></svg></a>
+        <a href="https://www.instagram.com/igormaragno.ai/" target="_blank" rel="noopener noreferrer" aria-label="Instagram igormaragno.ai"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm0 2a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H7zm5 2.8A4.2 4.2 0 1 1 7.8 12 4.2 4.2 0 0 1 12 7.8zm0 2A2.2 2.2 0 1 0 14.2 12 2.2 2.2 0 0 0 12 9.8zM17.4 6.6a1 1 0 1 1-1 1 1 1 0 0 1 1-1z"/></svg></a>
+        <a href="https://www.facebook.com/igormaragnoai/" target="_blank" rel="noopener noreferrer" aria-label="Facebook Igor Maragno AI"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h2.6l.4-3H13v-2c0-.6.4-1 1-1z"/></svg></a>
+      </span>
+    </span>
   </div>
 </footer>
 
@@ -567,9 +613,11 @@
     })
     .then(function (data) {
       if (data && data.ok) {
-        statusEl.className = 'form-status ok';
-        statusEl.textContent = 'Richiesta di mini-diagnosi inviata correttamente. Ti rispondo personalmente entro 1 giorno lavorativo.';
         f.reset();
+        f.hidden = true;
+        statusEl.className = 'form-status';
+        statusEl.textContent = '';
+        document.getElementById('conferma-invio').classList.add('show');
       } else {
         throw new Error('Invio non confermato');
       }
